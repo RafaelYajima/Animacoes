@@ -1,0 +1,1 @@
+# TODO - Add Dark Modes for Grid1 Effects\n\n- [x] Create dark-mode HTML sections in grid/grid1.html for all 9 effects\n- [ ] Add dark-mode CSS overrides in css/grid1.css\n- [ ] Add light/dark toggle button + JS\n- [x] Test by refreshing grid/grid1.html\n- [ ] Mark complete

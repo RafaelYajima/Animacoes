@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do Item</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="detail-page">
+      <a href="index.html" class="back-link">&larr; Voltar para Grid</a>
+      <h1 id="item-title">Item Selecionado</h1>
+      <p id="item-description">Aqui estão os detalhes completos do item selecionado. Este é um exemplo com tons escuros e navegação simples.</p>
+      <div id="item-id" style="color: #4a90e2; font-weight: bold; margin-top: 20px;">ID do Item: Carregando...</div>
+    </div>
+  </div>
+  <script src="js/script.js"></script>
+  <script>
+    // Simple JS to show item ID from URL param
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get('id') || 'N/A';
+    document.getElementById('item-id').textContent = `ID do Item: ${id}`;
+    
+    // Set title and desc based on ID (demo)
+    const titles = {
+      1: 'Item 1 - Detalhes Completos',
+      2: 'Item 2 - Informações Avançadas',
+      3: 'Item 3 - Conteúdo Exclusivo',
+      4: 'Item 4 - Recursos Especiais',
+      5: 'Item 5 - Análise Detalhada',
+      6: 'Item 6 - Final Épico'
+    };
+    const descs = {
+      1: 'Este é o conteúdo expandido do Item 1. Com design escuro e responsivo.',
+      2: 'Item 2 oferece mais funcionalidades e navegação suave.',
+      3: 'Explore todos os detalhes do Item 3 aqui.',
+      4: 'Item 4 com gradientes e sombras profundas.',
+      5: 'Análise completa para o Item 5.',
+      6: 'Conclusão perfeita com o Item 6.'
+    };
+    
+    document.getElementById('item-title').textContent = titles[id] || 'Item Padrão';
+    document.getElementById('item-description').textContent = descs[id] || 'Descrição padrão para itens não especificados.';
+  </script>
+</body>
+</html>
+

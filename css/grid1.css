@@ -1,0 +1,84 @@
+/* Grid1 - 14 Text Animation Demos - MAX EFFECTS */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@300;400&display=swap');
+
+/* Base styles */
+.detail-page { padding: 40px 20px; }
+.animation-controls { text-align: center; margin: 30px 0 40px; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 12px; border: 1px solid #444; }
+#toggleAnims { background: linear-gradient(45deg, #ff6b6b, #4ecdc4); border: none; padding: 12px 24px; border-radius: 50px; color: white; font-weight: bold; cursor: pointer; transition: all 0.3s ease; font-size: 1.1rem; }
+#toggleAnims:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(255,107,107,0.4); }
+.demos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px; }
+.demo-box { background: linear-gradient(145deg, #1a1a1a, #2d2d2d); border-radius: 16px; padding: 25px 20px; text-align: center; cursor: pointer; transition: all 0.4s ease; border: 2px solid #333; overflow: hidden; position: relative; height: 240px; display: flex; flex-direction: column; justify-content: center; }
+.demo-box:hover { transform: translateY(-10px) scale(1.02); border-color: #4ecdc4; box-shadow: 0 15px 40px rgba(78,205,196,0.3); }
+.demo-box h3 { color: #ffffff; margin-bottom: 15px; font-size: 1.2rem; opacity: 0.9; }
+.demo-text { font-size: 1.5rem; font-weight: bold; margin-bottom: 8px; color: #ffffff; font-family: 'Orbitron', monospace; min-height: 50px; display: flex; align-items: center; justify-content: center; line-height: 1.2; padding: 0 8px; }
+.demo-box p { color: #a0a0a0; font-size: 0.85rem; margin: 0; }
+
+/* Pause state */
+.demo-box.paused .demo-text { animation-play-state: paused !important; }
+
+/* 1. Typewriter - JS only */
+
+/* 2. Colorful */
+.colorful-text { background: linear-gradient(-45deg, #ff6b6b, #4ecdc4, #45b7d1, #f9ca24, #f0932b, #eb4d4b, #6c5ce7); background-size: 500% 500%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: colorfulShift 4s ease infinite; }
+@keyframes colorfulShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* 3. Flip */
+.flip-text { transform: perspective(500px) rotateY(0deg); transition: transform 1s cubic-bezier(0.68, -0.55, 0.265, 1.55); transform-style: preserve-3d; }
+.flip-demo:hover .flip-text { transform: perspective(500px) rotateY(360deg); }
+
+/* 4. Rotate */
+.rotate-text { animation: rotate360 3s linear infinite; }
+@keyframes rotate360 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* 5. Wave */
+.wave-text { animation: waveAnim 2.5s ease-in-out infinite; }
+@keyframes waveAnim { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-25px); } }
+
+/* 6. Glitch */
+.glitch-text { animation: glitchMain 0.8s infinite; position: relative; }
+@keyframes glitchMain { 0%, 100% { transform: translate(0); } 20% { transform: translate(-3px, 3px); } 40% { transform: translate(-2px, -2px); } 60% { transform: translate(2px, 2px); } }
+.glitch-text::before, .glitch-text::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.glitch-text::before { animation: glitchTop 1s infinite; clip-path: polygon(0 0, 100% 0, 100% 33%, 0 33%); color: #ff00ff; left: -1px; }
+.glitch-text::after { animation: glitchBottom 1.2s infinite; clip-path: polygon(0 67%, 100% 67%, 100% 100%, 0 100%); color: #00ffff; left: 1px; }
+@keyframes glitchTop { 0%, 10% { transform: translate(0); } 5% { transform: translate(-3px, 1px); } }
+@keyframes glitchBottom { 0%, 10% { transform: translate(0); } 5% { transform: translate(3px, -1px); } }
+
+/* 7. Bounce */
+.bounce-text { animation: bounceAnim 2s infinite; }
+@keyframes bounceAnim { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-30px); } 60% { transform: translateY(-15px); } }
+
+/* 8. Shimmer */
+.shimmer-text { position: relative; color: #fff; background: linear-gradient(90deg, transparent 0%, #4ecdc4 50%, transparent 100%); background-repeat: no-repeat; background-position: -200% 0; background-size: 200% 100%; animation: shimmerScan 2s infinite; }
+@keyframes shimmerScan { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+/* 9. Neon Glow */
+.neon-text { color: #0ff; text-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 15px #0ff, 0 0 20px #0ff, 0 0 35px #0ff, 0 0 40px #0ff; animation: neonPulse 1.5s ease-in-out infinite alternate; }
+@keyframes neonPulse { from { text-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 15px #0ff, 0 0 20px #0ff; } to { text-shadow: 0 0 10px #0ff, 0 0 20px #0ff, 0 0 30px #0ff, 0 0 40px #0ff, 0 0 50px #0ff; } }
+
+/* 10. Shake */
+.shake-text { animation: shakeAnim 0.5s infinite; }
+@keyframes shakeAnim { 0%, 100% { transform: translateX(0); } 10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); } 20%, 40%, 60%, 80% { transform: translateX(5px); } }
+
+/* 11. Pulse */
+.pulse-text { animation: pulseAnim 1.5s ease-in-out infinite; }
+@keyframes pulseAnim { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+/* 12. Reveal */
+.reveal-text { overflow: hidden; position: relative; color: #4ecdc4; }
+.reveal-text::before { content: 'REVEAL!'; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, #1a1a1a 0%, transparent 50%, #1a1a1a 100%); animation: revealSlide 2.5s linear infinite; z-index: 1; display: flex; align-items: center; justify-content: center; }
+@keyframes revealSlide { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+.matrix-container { position: relative; height: 60px; }
+.matrix-canvas { position: absolute; top: 0; left: 0; z-index: 0; }
+
+/* 13. Matrix - CSS fallback, JS enhances */
+.matrix-text { font-family: 'Roboto Mono', monospace; color: #0f0; animation: matrixFall 3s linear infinite; background: radial-gradient(ellipse at bottom, #1a1a1a 0%, transparent 70%); }
+@keyframes matrixFall { 0% { transform: translateY(-100%); opacity: 1; } 100% { transform: translateY(100vh); opacity: 0; } }
+
+/* 14. Typing Reveal - JS + CSS */
+.typing-reveal-text span { opacity: 0; animation: fadeInLetter 0.3s forwards; }
+@keyframes fadeInLetter { to { opacity: 1; transform: translateY(0); } }
+
+/* Responsive */
+@media (max-width: 768px) { .demos-grid { grid-template-columns: 1fr; gap: 15px; } .demo-box { height: 220px; } .demo-text { font-size: 1.3rem; } }
+@media (max-width: 480px) { .demo-box { padding: 20px 15px; height: 200px; } .demo-text { font-size: 1.2rem; } }
